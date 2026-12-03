@@ -85,11 +85,17 @@ tickets.textContent = Number(tickets.textContent) + 30
 
 tickets.textContent = Number(tickets.textContent) + 50 
 
-if (tickets.textContent >= 200) {
-    statusBadge.innerHTML = "<strong>Prize Unlocked!</strong>";
-} else {
-    statusBadge.innerHTML = "<strong>Keep Playing!</strong>";
+function checkTickets() {
+    if (tickets.textContent >= 250) {
+        statusBadge.innerHTML = "<strong>Jackpot!</strong>"
+    } else if(tickets.textContent >= 200) {
+        statusBadge.innerHTML = "<strong>Prize Unlocked!</strong>";
+    } else {
+        statusBadge.innerHTML = "<strong>Keep Playing!</strong>";
+    }
 }
+
+checkTickets()
 
 const prizeBadge = document.querySelector(".top-prize");
 
@@ -118,6 +124,8 @@ if (theme === "light") {
 } else {
     document.body.classList.remove("light");
 };
+
+
 
 const header = document.querySelector(".kiosk-header");
 const badge = document.createElement("p");
@@ -157,3 +165,76 @@ console.log(banner.hasAttribute(`hidden`));
 
 const bonusBanner = document.querySelector(`#bonus-banner`);
 bonusBanner.textContent = "Double Prize Night!"
+
+
+//                         Day 4
+
+// function sayHi() {
+//     console.log(`Clicked!`);
+// };
+// pageTitle.addEventListener(`click`, sayHi);
+
+theme-badge.removeAttribute(`disabled`);
+theme-badge.setAttribute(`title`, `Switch light and dark`);
+
+function switchTheme() {
+    document.body.classList.toggle(`light`);
+    if (document.body.classList.contains(`light`)) {
+        badge.textContent = `Theme: light`
+    } else {
+        badge.textContent = `Theme: dark`
+}
+}
+theme-badge.addEventListener(`click`, switchTheme);
+
+function glowOn() {
+    tickets.classList.add("highlight");
+}
+function glowOff() {
+    tickets.classList.remove("highlight");
+}
+tickets.addEventListener("mouseover", glowOn);
+tickets.addEventListener("mouseout", glowOff);
+
+function bannerHidden() {
+    banner.setAttribute("hidden", "");
+}
+
+banner.addEventListener("dblclick", bannerHidden);
+
+//         Ticket Machine
+
+const playerCardLeft = document.querySelector(`.player-card`)
+const ticketAdd = document.createElement(`p`)
+ticketAdd.textContent = `+10 Tickets`
+ticketAdd.classList.add(`theme-button`)
+playerCardLeft.append(ticketAdd)
+
+function addTickets() {
+    // console.log(`Function addTickets was called`)
+    tickets.textContent = Number(tickets.textContent) + 10
+    checkTickets()
+}
+
+ticketAdd.addEventListener("click", addTickets)
+
+const ticketSubtract = document.createElement(`p`)
+ticketSubtract.textContent = `-10 Tickets`
+ticketSubtract.classList.add(`theme-button`)
+playerCardLeft.append(ticketSubtract)
+
+function subtractTickets() {
+    if (tickets.textContent > 1){
+        // console.log(`Function addTickets was called`)
+        tickets.textContent = Number(tickets.textContent) - 10
+    } else {
+        console.error(`Insufficient tickets to subtract`)
+    }
+    checkTickets()
+}
+
+ticketSubtract.addEventListener("click", subtractTickets)
+
+if (tickets >=250) {
+    statusBadge.textContent = "<strong>Jackpot!</strong>";
+}
